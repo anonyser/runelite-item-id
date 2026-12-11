@@ -380,7 +380,7 @@ class ItemLookupPanel extends PluginPanel
 				// "On the GE" really means "has a live GE price". The static buy-limit used to build
 				// the index doesn't cover every GE item (e.g. Ultor ring 28307), so confirm it here
 				// where the price feed is loaded, keeping the buy-limit answer as a floor (never off).
-				final int price = it.tradeable ? itemManager.getItemPrice(it.id) : 0;
+				final long price = it.tradeable ? itemManager.getItemPrice(it.id) : 0;
 				final boolean isOnGe = it.onGe || price > 0;
 				it.onGe = isOnGe; // correct the shared flag so the row dim and later renders follow
 				onGe[i] = isOnGe;
@@ -595,7 +595,7 @@ class ItemLookupPanel extends PluginPanel
 	{
 		final ItemComposition comp = itemManager.getItemComposition(id);
 		final boolean tradeable = comp.isTradeable();
-		final int ge = itemManager.getItemPrice(id);
+		final long ge = itemManager.getItemPrice(id);
 		final int ha = comp.getHaPrice();
 		final AsyncBufferedImage img = itemManager.getImage(id);
 		final ItemStats stats = itemManager.getItemStats(id);
@@ -637,7 +637,7 @@ class ItemLookupPanel extends PluginPanel
 			for (int cid : recipe)
 			{
 				final ItemComposition cc = itemManager.getItemComposition(cid);
-				final int cp = itemManager.getItemPrice(cid);
+				final long cp = itemManager.getItemPrice(cid);
 				comps.add(new Comp(cid, cc != null ? cc.getName() : "?", cp));
 				total += cp;
 			}
@@ -729,9 +729,9 @@ class ItemLookupPanel extends PluginPanel
 	{
 		final int id;
 		final String name;
-		final int price;
+		final long price;
 
-		Comp(int id, String name, int price)
+		Comp(int id, String name, long price)
 		{
 			this.id = id;
 			this.name = name;
@@ -893,7 +893,7 @@ class ItemLookupPanel extends PluginPanel
 	private Snapshot snapshot(int id, String name)
 	{
 		final ItemComposition c = itemManager.getItemComposition(id);
-		final int ge = itemManager.getItemPrice(id);
+		final long ge = itemManager.getItemPrice(id);
 		final int ha = c != null ? c.getHaPrice() : 0;
 		final ItemStats s = itemManager.getItemStats(id);
 		return new Snapshot(name, ge, ha, s != null ? s.getEquipment() : null);
@@ -930,7 +930,7 @@ class ItemLookupPanel extends PluginPanel
 		repaint();
 	}
 
-	private void addValueRow(String label, int aVal, int bVal)
+	private void addValueRow(String label, long aVal, long bVal)
 	{
 		comparePanel.add(cell(label, ColorScheme.LIGHT_GRAY_COLOR, false));
 		comparePanel.add(cell(aVal > 0 ? gp(aVal) : "-", ColorScheme.LIGHT_GRAY_COLOR, false));
@@ -979,11 +979,11 @@ class ItemLookupPanel extends PluginPanel
 	private static final class Snapshot
 	{
 		final String name;
-		final int ge;
+		final long ge;
 		final int ha;
 		final ItemEquipmentStats eq;
 
-		Snapshot(String name, int ge, int ha, ItemEquipmentStats eq)
+		Snapshot(String name, long ge, int ha, ItemEquipmentStats eq)
 		{
 			this.name = name;
 			this.ge = ge;
@@ -992,7 +992,7 @@ class ItemLookupPanel extends PluginPanel
 		}
 	}
 
-	private static String gp(int value)
+	private static String gp(long value)
 	{
 		return String.format("%,d gp", value);
 	}
